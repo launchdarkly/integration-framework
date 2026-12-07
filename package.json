@@ -12,7 +12,7 @@
     "preview": "node preview.js",
     "curl": "node preview.js --curl",
     "dev:server": "npx nodemon",
-    "build:server": "rimraf ./dist && tsc",
+    "build:server": "node -e \"require('node:fs').rmSync('./dist', { recursive: true, force: true })\" && tsc",
     "start:server": "npm run build:server && node dist/server/src/index.js"
   },
   "repository": {
@@ -40,7 +40,6 @@
     "nodemon": "^3.1.7",
     "plop": "^3.1.1",
     "prettier": "^2.0.1",
-    "rimraf": "^5.0.1",
     "ts-node": "^10.9.1",
     "typescript": "^5.1.3"
   },
