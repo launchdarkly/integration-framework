@@ -13,6 +13,7 @@ const memberContext = require('../sample-context/member/update');
 
 const OAUTH_INTEGRATIONS = [
   'appdynamics',
+  'linear',
   'sentry',
   'servicenow',
   'servicenow-normal',

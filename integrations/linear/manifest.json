@@ -1,0 +1,107 @@
+{
+  "name": "Linear",
+  "version": "0.1.0",
+  "overview": "Link your feature flags with your team's Linear issues.",
+  "description": "Integrate LaunchDarkly with Linear to see your feature flags alongside your team's Linear issues. Linking a flag to an issue attaches the flag's on/off state for every environment to the issue, and the attachment stays current as the flag changes.",
+  "author": "LaunchDarkly",
+  "supportEmail": "support@launchdarkly.com",
+  "links": {
+    "site": "https://linear.app",
+    "launchdarklyDocs": "https://launchdarkly.com/docs/integrations/linear",
+    "privacyPolicy": "https://linear.app/privacy"
+  },
+  "categories": ["issue-tracking"],
+  "icons": {
+    "square": "assets/images/square.svg",
+    "horizontal": "assets/images/horizontal.svg"
+  },
+  "hideOnIntegrationsPage": true,
+  "requiresOAuth": true,
+  "oauthIntegrationKey": "linear",
+  "formVariables": [
+    {
+      "key": "secret",
+      "name": "Secret",
+      "description": "Enter the secret shown on the Linear integration setup page",
+      "type": "string",
+      "isSecret": true
+    }
+  ],
+  "capabilities": {
+    "hideConfiguration": true,
+    "flagLink": {
+      "header": "Linear issue",
+      "emptyState": {
+        "title": "No Linear issues link to this flag.",
+        "leadText": "To enable the Linear integration, [read the documentation](https://launchdarkly.com/docs/integrations/linear)"
+      },
+      "metadata": {
+        "creator": {
+          "type": "string"
+        },
+        "iconUrl": {
+          "type": "uri"
+        },
+        "issueId": {
+          "type": "string"
+        },
+        "issueKey": {
+          "type": "string"
+        },
+        "issueTitle": {
+          "type": "string"
+        }
+      },
+      "uiBlocks": {
+        "image": {
+          "sourceUrl": "{{{metadata.iconUrl}}}",
+          "isIcon": true
+        },
+        "title": {
+          "linkToReference": true,
+          "elements": [
+            {
+              "text": "{{{metadata.issueKey}}}: {{{metadata.issueTitle}}}"
+            }
+          ]
+        },
+        "context": {
+          "elements": [
+            {
+              "text": "Issue created by"
+            },
+            {
+              "text": "{{{metadata.creator}}}",
+              "isBold": true
+            }
+          ]
+        }
+      }
+    },
+    "auditLogEventsHook": {
+      "endpoint": {
+        "url": "https://linear-moonshot.stg.internal.ldinfra.net/webhook",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "hmacSignature": {
+          "headerName": "X-LD-Signature",
+          "hmacSecretFormVariableKey": "secret"
+        }
+      },
+      "defaultPolicy": [
+        {
+          "effect": "allow",
+          "resources": ["proj/*:env/*:flag/*"],
+          "actions": ["*"]
+        }
+      ],
+      "templates": {},
+      "useStandardWebhookPayload": true
+    }
+  }
+}
