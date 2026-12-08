@@ -72,7 +72,9 @@ describe('Dynatrace (V2 API) flag template entitySelector', () => {
           values: ['svc-checkout', 'svc-payments'],
           tagMatchType: 'AND',
         })
-      ).toBe('type(SERVICE),tag("svc-checkout","svc-payments"),tag("ld-global")');
+      ).toBe(
+        'type(SERVICE),tag("svc-checkout","svc-payments"),tag("ld-global")'
+      );
     });
 
     test('ANDs a single flag tag with the integration tag', () => {

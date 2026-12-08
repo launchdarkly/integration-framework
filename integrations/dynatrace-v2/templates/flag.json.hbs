@@ -2,7 +2,7 @@
 {
   "eventType": "CUSTOM_CONFIGURATION",
   "entitySelector": "type({{#if formVariables.entity}}{{formVariables.entity}}{{else}}APPLICATION{{/if}}),
-    {{~#equal formVariables.tagMatchType "AND"~}}
+    {{~#equalWithElse formVariables.tagMatchType "AND"~}}
       {{~#if customProperties}}{{#if customProperties.dynatrace-v2}}{{#if customProperties.dynatrace-v2.values~}}
         tag({{~#each customProperties.dynatrace-v2.values~}}
           \"{{this}}\"{{#unless @last}},{{/unless}}
@@ -17,7 +17,7 @@
         {{~/each~}}
       {{~/if}}{{/if}}{{/if~}}
       \"{{formVariables.tag}}\")
-    {{~/equal~}}",
+    {{~/equalWithElse~}}",
   "properties": {
     "Flag name": "{{name}}",
     "Flag key": "{{key}}",
