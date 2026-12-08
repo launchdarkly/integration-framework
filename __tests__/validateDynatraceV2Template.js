@@ -28,22 +28,23 @@ const render = ({ tag, values }) => {
 
 const renderSelector = input => JSON.parse(render(input)).entitySelector;
 
-// The entitySelector combines tags from the flag's dynatrace-v2 custom property
-// with the integration-level "Dynatrace tag" form variable. Dynatrace matches
-// entities that have any of the listed tags.
+// The flag's dynatrace-v2 custom property tags are OR'd together in their own
+// tag() clause; the integration-level "Dynatrace tag" form variable gets its
+// own tag() clause. Comma-separating the two clauses ANDs them together, so
+// Dynatrace matches entities that have (any flag tag) AND the integration tag.
 describe('Dynatrace (V2 API) flag template entitySelector', () => {
-  test('includes flag tags and the integration tag, comma-separated', () => {
+  test('ANDs the flag tags (OR-ed together) with the integration tag', () => {
     expect(
       renderSelector({
         tag: 'ld-global',
         values: ['svc-checkout', 'svc-payments'],
       })
-    ).toBe('type(SERVICE),tag("svc-checkout","svc-payments","ld-global")');
+    ).toBe('type(SERVICE),tag("svc-checkout","svc-payments"),tag("ld-global")');
   });
 
-  test('includes a single flag tag and the integration tag', () => {
+  test('ANDs a single flag tag with the integration tag', () => {
     expect(renderSelector({ tag: 'ld-global', values: ['svc-checkout'] })).toBe(
-      'type(SERVICE),tag("svc-checkout","ld-global")'
+      'type(SERVICE),tag("svc-checkout"),tag("ld-global")'
     );
   });
 

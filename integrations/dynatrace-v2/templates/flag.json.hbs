@@ -1,15 +1,13 @@
 {{#if formVariables.tag}}
 {
   "eventType": "CUSTOM_CONFIGURATION",
-  "entitySelector": "type({{#if formVariables.entity}}{{formVariables.entity}}{{else}}APPLICATION{{/if}}),tag(
+  "entitySelector": "type({{#if formVariables.entity}}{{formVariables.entity}}{{else}}APPLICATION{{/if}}),
     {{~#if customProperties}}{{#if customProperties.dynatrace-v2}}{{#if customProperties.dynatrace-v2.values~}}
-      {{~#with customProperties~}}
-      {{~#each dynatrace-v2.values~}}
-        \"{{this}}\",
-      {{~/each~}}
-      {{~/with~}}
+      tag({{~#each customProperties.dynatrace-v2.values~}}
+        \"{{this}}\"{{#unless @last}},{{/unless}}
+      {{~/each~}}),
     {{~/if}}{{/if}}{{/if~}}
-    \"{{formVariables.tag}}\")",
+    tag(\"{{formVariables.tag}}\")",
   "properties": {
     "Flag name": "{{name}}",
     "Flag key": "{{key}}",
