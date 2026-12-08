@@ -111,6 +111,9 @@ describe('Dynatrace (V2 API) flag template entitySelector', () => {
     expect(
       renderSelector({ tag: 'ld-global', values: [], tagMatchType: 'AND' })
     ).toBe('type(SERVICE),tag("ld-global")');
+    expect(renderSelector({ tag: 'ld-global', tagMatchType: 'AND' })).toBe(
+      'type(SERVICE),tag("ld-global")'
+    );
   });
 
   // LaunchDarkly does not send a request when the template renders empty.
