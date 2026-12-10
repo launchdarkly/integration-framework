@@ -137,6 +137,15 @@
       "isOptional": true,
       "defaultValue": "",
       "description": "If provided, all feature flag events matching the policy filter will be associated with Dynatrace entities with the same tag."
+    },
+    {
+      "name": "Tag matching logic",
+      "key": "tagMatchType",
+      "type": "enum",
+      "isOptional": true,
+      "defaultValue": "OR",
+      "allowedValues": ["OR", "AND"],
+      "description": "How to combine the Dynatrace tag above with a flag's own Dynatrace tags (set via the flag's custom properties). 'OR' matches entities with any of the tags. 'AND' matches entities that have one of the flag's tags and the tag above."
     }
   ],
   "capabilities": {

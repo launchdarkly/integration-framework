@@ -1,15 +1,23 @@
 {{#if formVariables.tag}}
 {
   "eventType": "CUSTOM_CONFIGURATION",
-  "entitySelector": "type({{#if formVariables.entity}}{{formVariables.entity}}{{else}}APPLICATION{{/if}}),tag(
-    {{~#if customProperties}}{{#if customProperties.dynatrace-v2}}{{#if customProperties.dynatrace-v2.values~}}
-      {{~#with customProperties~}}
-      {{~#each dynatrace-v2.values~}}
-        \"{{this}}\",
-      {{~/each~}}
-      {{~/with~}}
-    {{~/if}}{{/if}}{{/if~}}
-    \"{{formVariables.tag}}\")",
+  "entitySelector": "type({{#if formVariables.entity}}{{formVariables.entity}}{{else}}APPLICATION{{/if}}),
+    {{~#equalWithElse formVariables.tagMatchType "AND"~}}
+      {{~#if customProperties}}{{#if customProperties.dynatrace-v2}}{{#if customProperties.dynatrace-v2.values~}}
+        tag({{~#each customProperties.dynatrace-v2.values~}}
+          \"{{this}}\"{{#unless @last}},{{/unless}}
+        {{~/each~}}),
+      {{~/if}}{{/if}}{{/if~}}
+      tag(\"{{formVariables.tag}}\")
+    {{~else~}}
+      tag(
+      {{~#if customProperties}}{{#if customProperties.dynatrace-v2}}{{#if customProperties.dynatrace-v2.values~}}
+        {{~#each customProperties.dynatrace-v2.values~}}
+          \"{{this}}\",
+        {{~/each~}}
+      {{~/if}}{{/if}}{{/if~}}
+      \"{{formVariables.tag}}\")
+    {{~/equalWithElse~}}",
   "properties": {
     "Flag name": "{{name}}",
     "Flag key": "{{key}}",
