@@ -101,6 +101,10 @@ describe('Dynatrace (V2 API) flag template entitySelector', () => {
     ).toBe('type(SERVICE),tag("svc-checkout","svc-payments")');
   });
 
+  // `values: []` renders a dynatrace-v2 custom property with an empty values
+  // list; omitting `values` leaves customProperties without a dynatrace-v2
+  // entry at all. They exercise different guards in the template and must
+  // produce the same selector.
   test('includes only the integration tag when the flag has no tags, regardless of tagMatchType', () => {
     expect(renderSelector({ tag: 'ld-global', values: [] })).toBe(
       'type(SERVICE),tag("ld-global")'
@@ -111,6 +115,9 @@ describe('Dynatrace (V2 API) flag template entitySelector', () => {
     expect(
       renderSelector({ tag: 'ld-global', values: [], tagMatchType: 'AND' })
     ).toBe('type(SERVICE),tag("ld-global")');
+    expect(renderSelector({ tag: 'ld-global', tagMatchType: 'AND' })).toBe(
+      'type(SERVICE),tag("ld-global")'
+    );
   });
 
   // LaunchDarkly does not send a request when the template renders empty.
